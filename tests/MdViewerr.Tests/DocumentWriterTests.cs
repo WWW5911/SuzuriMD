@@ -130,7 +130,10 @@ public sealed class DocumentWriterTests : IDisposable
 		using var w = new DocumentWatcher(new LoadDocument(path, "# v1\n"), d => reloads.Add(d.Markdown), debounceMs: 100);
 		Assert.Equal(SaveOutcome.Saved, w.WriteThrough("# mine\n", () => DocumentWriter.Save(path, "# v1\n", "# mine\n")).Outcome);
 		Assert.False(reloads.TryTake(out var unexpected, 700), $"own save reported: {unexpected}");
-		Assert.True(w.QuietMs > 100_000); // Task 97: our own save isn't "being written" (an undo of the undo right after works)
+		// Task 97: our own save isn't "being written" (an undo of the undo right after works). A FileSystemWatcher
+		// Changed event for our save can arrive late (slow CI filesystem) and bump _lastEvent after the debounce reset
+		// it; the next debounce resets it again, so poll until it settles instead of reading it at one instant.
+		Assert.True(SpinWait.SpinUntil(() => w.QuietMs > 100_000, 3000), "own save still looks like it is being written");
 		File.WriteAllText(path, "# agent\n");
 		Assert.True(reloads.TryTake(out var next, 3000));
 		Assert.Equal("# agent\n", next);
