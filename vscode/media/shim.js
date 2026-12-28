@@ -5,6 +5,10 @@
   const vscode = acquireVsCodeApi();
   const post = (kind, data) => vscode.postMessage(JSON.stringify({ kind, data }));
 
+  // VS Code's own web view styles colour code, quotes, links and keys for ITS theme; the page's may be the opposite one
+  // (Settings > Appearance), and then they can't be read. The engine brings all of its styles.
+  document.getElementById('_defaultStyles')?.remove();
+
   // --- Colour scheme: VS Code's theme (or Settings > Appearance), not the operating system's. ---
   const DARK = '(prefers-color-scheme: dark)';
   let appearance = 'follow';
