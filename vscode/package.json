@@ -2,7 +2,7 @@
   "name": "suzurimd",
   "displayName": "SuzuriMD",
   "description": "%description%",
-  "version": "0.2.1",
+  "version": "0.2.2",
   "publisher": "Astria1108",
   "icon": "media/icon.png",
   "license": "SEE LICENSE IN LICENSE",
@@ -35,7 +35,9 @@
     "virtualWorkspaces": false
   },
   "main": "./extension.js",
-  "activationEvents": ["onStartupFinished"],
+  "activationEvents": [
+    "onStartupFinished"
+  ],
   "contributes": {
     "customEditors": [
       {

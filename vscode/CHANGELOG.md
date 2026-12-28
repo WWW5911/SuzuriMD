@@ -2,6 +2,10 @@
 
 The desktop app has its own [changelog](https://github.com/WWW5911/SuzuriMD/blob/main/CHANGELOG.md).
 
+## 0.2.2 - 2026-12-28
+
+- The guide now says how to install from the Marketplace. No other changes.
+
 ## 0.2.1 - 2026-12-28
 
 - Fixed: inline code, code in tables and links, and plain text in code blocks could not be read when the VS Code theme
