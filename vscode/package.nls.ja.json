@@ -1,0 +1,9 @@
+{
+  "description": "AI エージェントや他の人、コミットによる変更箇所を示す Markdown リーダー。",
+  "open": "SuzuriMD で開く",
+  "source": "この位置のソースを開く",
+  "settings": "表示設定…",
+  "math": "数式の組版を切り替え：正確／高速",
+  "mention": "コメントを Claude の入力欄に添付",
+  "shortcuts": "キーボード ショートカット"
+}

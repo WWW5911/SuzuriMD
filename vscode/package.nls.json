@@ -1,0 +1,9 @@
+{
+  "description": "A Markdown reader that marks what changed while AI agents, people or commits edit the file.",
+  "open": "Open with SuzuriMD",
+  "source": "Open Source at This Place",
+  "settings": "Reading Settings…",
+  "math": "Switch Math: Exact Layout / Fast",
+  "mention": "Attach Comments to Claude's Prompt",
+  "shortcuts": "Keyboard Shortcuts"
+}

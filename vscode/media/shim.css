@@ -1,0 +1,5 @@
+/* Unlayered, so it beats VS Code's own web view defaults. */
+body { padding: 0; }
+/* Not in the extension: editing (VS Code is the editor), own style files, and picking installed fonts. */
+.edit-bar, .set-folder, .set-editing-hint,
+.row:has(#set-editing), .row:has(#set-body), .row:has(#set-cjk), .row:has(#set-code), .row:has(#set-heading) { display: none !important; }

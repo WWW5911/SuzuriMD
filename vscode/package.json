@@ -1,0 +1,147 @@
+{
+  "name": "suzurimd",
+  "displayName": "SuzuriMD",
+  "description": "%description%",
+  "version": "0.2.0",
+  "publisher": "WWW5911",
+  "icon": "media/icon.png",
+  "license": "SEE LICENSE IN LICENSE",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/WWW5911/SuzuriMD.git",
+    "directory": "vscode"
+  },
+  "engines": {
+    "vscode": "^1.93.0"
+  },
+  "categories": [
+    "Visualization",
+    "Other"
+  ],
+  "keywords": [
+    "markdown",
+    "diff",
+    "review",
+    "agent",
+    "preview"
+  ],
+  "extensionKind": [
+    "workspace"
+  ],
+  "capabilities": {
+    "untrustedWorkspaces": {
+      "supported": true
+    },
+    "virtualWorkspaces": false
+  },
+  "main": "./extension.js",
+  "activationEvents": ["onStartupFinished"],
+  "contributes": {
+    "customEditors": [
+      {
+        "viewType": "suzurimd.reader",
+        "displayName": "SuzuriMD",
+        "priority": "option",
+        "selector": [
+          {
+            "filenamePattern": "*.{md,markdown,mdown,mkd}"
+          }
+        ]
+      }
+    ],
+    "commands": [
+      {
+        "command": "suzurimd.open",
+        "category": "SuzuriMD",
+        "title": "%open%",
+        "icon": "$(open-preview)"
+      },
+      {
+        "command": "suzurimd.source",
+        "category": "SuzuriMD",
+        "title": "%source%",
+        "icon": "$(go-to-file)",
+        "enablement": "activeCustomEditorId == suzurimd.reader"
+      },
+      {
+        "command": "suzurimd.settings",
+        "category": "SuzuriMD",
+        "title": "%settings%",
+        "enablement": "activeCustomEditorId == suzurimd.reader"
+      },
+      {
+        "command": "suzurimd.math",
+        "category": "SuzuriMD",
+        "title": "%math%",
+        "enablement": "activeCustomEditorId == suzurimd.reader"
+      },
+      {
+        "command": "suzurimd.mention",
+        "category": "SuzuriMD",
+        "title": "%mention%",
+        "enablement": "activeCustomEditorId == suzurimd.reader"
+      },
+      {
+        "command": "suzurimd.shortcuts",
+        "category": "SuzuriMD",
+        "title": "%shortcuts%",
+        "enablement": "activeCustomEditorId == suzurimd.reader"
+      }
+    ],
+    "menus": {
+      "commandPalette": [
+        {
+          "command": "suzurimd.open",
+          "when": "editorLangId == markdown"
+        }
+      ],
+      "explorer/context": [
+        {
+          "command": "suzurimd.open",
+          "when": "resourceLangId == markdown",
+          "group": "navigation@50"
+        }
+      ],
+      "editor/title": [
+        {
+          "command": "suzurimd.open",
+          "when": "editorLangId == markdown && !activeCustomEditorId",
+          "group": "navigation"
+        },
+        {
+          "command": "suzurimd.source",
+          "when": "activeCustomEditorId == suzurimd.reader",
+          "group": "navigation"
+        },
+        {
+          "command": "suzurimd.settings",
+          "when": "activeCustomEditorId == suzurimd.reader",
+          "group": "1_suzurimd@1"
+        },
+        {
+          "command": "suzurimd.math",
+          "when": "activeCustomEditorId == suzurimd.reader",
+          "group": "1_suzurimd@2"
+        },
+        {
+          "command": "suzurimd.mention",
+          "when": "activeCustomEditorId == suzurimd.reader",
+          "group": "1_suzurimd@3"
+        },
+        {
+          "command": "suzurimd.shortcuts",
+          "when": "activeCustomEditorId == suzurimd.reader",
+          "group": "1_suzurimd@4"
+        }
+      ]
+    }
+  },
+  "scripts": {
+    "build": "node build.mjs",
+    "test": "node --test test.js",
+    "package": "npm test && npm run build && vsce package --no-dependencies"
+  },
+  "devDependencies": {
+    "@vscode/vsce": "^4.1.1"
+  }
+}

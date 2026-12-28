@@ -1,0 +1,6 @@
+build.mjs
+test.js
+*.vsix
+.vscodeignore
+package-lock.json
+node_modules/**

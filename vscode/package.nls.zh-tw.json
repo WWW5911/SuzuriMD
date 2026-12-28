@@ -1,0 +1,9 @@
+{
+  "description": "Markdown 閱讀器：AI 代理、其他人或 commit 修改檔案時，標出改了什麼。",
+  "open": "以 SuzuriMD 開啟",
+  "source": "開啟此處的原始碼",
+  "settings": "閱讀設定…",
+  "math": "切換數學排版：精確／快速",
+  "mention": "把註解附到 Claude 的輸入框",
+  "shortcuts": "鍵盤快速鍵"
+}
