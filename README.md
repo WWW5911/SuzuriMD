@@ -11,6 +11,7 @@ diagrams and Chinese / Japanese text, and it makes no network connections.
 <p align="center">
   <a href="https://apps.microsoft.com/detail/9NVDT7DMN3VJ"><b>Microsoft Store</b></a> ·
   <a href="https://github.com/WWW5911/SuzuriMD/releases/latest"><b>Installer / portable zip</b></a> ·
+  <a href="https://github.com/WWW5911/SuzuriMD/releases/tag/extension-0.2.0"><b>VS Code extension</b></a> ·
   <a href="docs/features.md">Feature list</a> ·
   <a href="docs/PRIVACY.md">Privacy</a>
 </p>
@@ -93,6 +94,18 @@ file size limit.
 
 Print, PDF, standalone HTML, PNG, and Word (.docx) with equations. Pandoc is not needed. **Copy for Word / Outlook**
 keeps formulas, code colors and tables. **Open in VS Code** (Ctrl+E) opens the file at the current line.
+
+## VS Code extension
+
+The same reader inside VS Code 1.93 or later. Download the `.vsix` from [Releases](https://github.com/WWW5911/SuzuriMD/releases/tag/extension-0.2.0),
+run **Extensions: Install from VSIX…**, then right-click a `.md` file and choose **Open with SuzuriMD**.
+
+- **Comments reach Claude Code:** with its extension installed and `claude` running in the VS Code terminal, a comment you
+  save is attached to Claude's prompt. Type "I left comments, fix them" and send.
+- The extension is read-only: revert, export and the list of other changed files are in the desktop app. Comments and
+  reading history are not shared between the two. Tested on Windows only.
+
+Details: [vscode/README.md](vscode/README.md).
 
 ## Privacy and security
 

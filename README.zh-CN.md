@@ -10,6 +10,7 @@ SuzuriMD 是 Windows 上的 Markdown 阅读器。文件在打开期间或自你�
 <p align="center">
   <a href="https://apps.microsoft.com/detail/9NVDT7DMN3VJ"><b>Microsoft Store</b></a> ·
   <a href="https://github.com/WWW5911/SuzuriMD/releases/latest"><b>安装程序／便携版 zip</b></a> ·
+  <a href="https://github.com/WWW5911/SuzuriMD/releases/tag/extension-0.2.0"><b>VS Code 扩展</b></a> ·
   <a href="docs/features.md">功能列表（英文）</a> ·
   <a href="docs/PRIVACY.md">隐私（英文）</a>
 </p>
@@ -87,6 +88,17 @@ SuzuriMD 是 Windows 上的 Markdown 阅读器。文件在打开期间或自你�
 
 打印、PDF、单个 HTML 文件、PNG，以及含公式的 Word (.docx)，不需要 Pandoc。**复制到 Word / Outlook** 会保留公式、
 代码颜色与表格。**在 VS Code 中打开**（Ctrl+E）会在当前所在的行打开文件。
+
+## VS Code 扩展
+
+在 VS Code 1.93 或更高版本中使用同一个阅读器。从 [Releases](https://github.com/WWW5911/SuzuriMD/releases/tag/extension-0.2.0) 下载 `.vsix`，
+执行“从 VSIX 安装…”，再右键点击 `.md` 文件，选择“用 SuzuriMD 打开”。
+
+- **批注直接交给 Claude Code：** 装好它的扩展，并在 VS Code 终端中运行 `claude`，保存的批注就会附到 Claude 的输入框。
+  接着输入“我写了批注，改一下”发送即可。
+- 扩展是只读的：还原、导出、列出其他被改的文件，都在桌面版。两边的批注与阅读记录不互通。目前只在 Windows 上测试过。
+
+详细说明：[vscode/README.md](vscode/README.md)（英文）。
 
 ## 隐私与安全
 
