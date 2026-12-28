@@ -11,7 +11,7 @@ diagrams and Chinese / Japanese text, and it makes no network connections.
 <p align="center">
   <a href="https://apps.microsoft.com/detail/9NVDT7DMN3VJ"><b>Microsoft Store</b></a> ·
   <a href="https://github.com/WWW5911/SuzuriMD/releases/latest"><b>Installer / portable zip</b></a> ·
-  <a href="https://github.com/WWW5911/SuzuriMD/releases?q=extension"><b>VS Code extension</b></a> ·
+  <a href="https://marketplace.visualstudio.com/items?itemName=Astria1108.suzurimd"><b>VS Code extension</b></a> ·
   <a href="docs/features.md">Feature list</a> ·
   <a href="docs/PRIVACY.md">Privacy</a>
 </p>
@@ -99,8 +99,8 @@ keeps formulas, code colors and tables. **Open in VS Code** (Ctrl+E) opens the f
 
 <p align="center"><img src="docs/media/vscode/claude.gif" alt="Comments left in the reader appear in the prompt of Claude Code in the terminal; Claude edits the file and the changes are marked" width="100%"></p>
 
-The same reader inside VS Code 1.93 or later. Download the `.vsix` from [Releases](https://github.com/WWW5911/SuzuriMD/releases?q=extension),
-run **Extensions: Install from VSIX…**, then right-click a `.md` file and choose **Open with SuzuriMD**.
+The same reader inside VS Code 1.93 or later. Install it from the
+[VS Code Marketplace](https://marketplace.visualstudio.com/items?itemName=Astria1108.suzurimd), then right-click a `.md` file and choose **Open with SuzuriMD**.
 
 - **Comments reach Claude Code:** with its extension installed and `claude` running in the VS Code terminal, a comment you
   save is attached to Claude's prompt. Type "I left comments, fix them" and send.

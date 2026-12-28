@@ -11,9 +11,8 @@ Claude Code 就能收到。
 
 ## 安装与打开
 
-1. 从 [Releases](https://github.com/WWW5911/SuzuriMD/releases?q=extension) 下载 `.vsix`。
-2. 在 VS Code（1.93 或更高版本）的命令面板执行“从 VSIX 安装…”，选择该文件。
-3. 右键点击 `.md` 文件，选择“用 SuzuriMD 打开”，或点击 Markdown 编辑器右上角的按钮。
+1. 在 VS Code（1.93 或更高版本）的扩展视图搜索 **SuzuriMD** 并安装，或从 [Marketplace 页面](https://marketplace.visualstudio.com/items?itemName=Astria1108.suzurimd) 安装。
+2. 右键点击 `.md` 文件，选择“用 SuzuriMD 打开”，或点击 Markdown 编辑器右上角的按钮。
 
 <p align="center"><img src="https://raw.githubusercontent.com/WWW5911/SuzuriMD/main/docs/media/vscode/open.png" alt="资源管理器中 plan.md 的右键菜单，内有 Open with SuzuriMD" width="55%"></p>
 

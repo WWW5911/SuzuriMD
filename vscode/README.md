@@ -9,9 +9,9 @@ words are marked where they are. Comment on a passage, and Claude Code in the te
 
 ## Install and open
 
-1. Download the `.vsix` from [Releases](https://github.com/WWW5911/SuzuriMD/releases?q=extension).
-2. In VS Code (1.93 or later), run **Extensions: Install from VSIX…** from the Command Palette and pick the file.
-3. Right-click a `.md` file and choose **Open with SuzuriMD**, or use the button at the top right of a Markdown editor.
+1. In VS Code (1.93 or later), search for **SuzuriMD** in the Extensions view and install it, or use the
+   [Marketplace page](https://marketplace.visualstudio.com/items?itemName=Astria1108.suzurimd).
+2. Right-click a `.md` file and choose **Open with SuzuriMD**, or use the button at the top right of a Markdown editor.
 
 <p align="center"><img src="https://raw.githubusercontent.com/WWW5911/SuzuriMD/main/docs/media/vscode/open.png" alt="The menu of plan.md in the Explorer, with Open with SuzuriMD" width="55%"></p>
 
@@ -94,5 +94,5 @@ Ctrl+W …). Tested on Windows only.
 `npm ci` then `npm run package` in this folder (Node 22 or later) tests, builds `../engine` and writes the `.vsix`.
 
 To release: set the version in `package.json` (`npm version <x.y.z> --no-git-tag-version`), add its section to
-`CHANGELOG.md`, commit, and push the tag `extension-<x.y.z>`. GitHub Actions tests, packages and publishes it, here and
-on the VS Code Marketplace.
+`CHANGELOG.md`, commit, and push the tag `extension-<x.y.z>`. GitHub Actions tests, packages and publishes it on the
+VS Code Marketplace.

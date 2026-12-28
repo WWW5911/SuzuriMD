@@ -1,6 +1,7 @@
-# Pushing a tag extension-1.2.3 tests, packages the VS Code extension from that tag, and publishes the .vsix as a GitHub
-# release and on the VS Code Marketplace. The version must be the one in vscode/package.json; notes: its section of vscode/CHANGELOG.md. Never marked
-# "latest": the desktop downloads in the READMEs point at releases/latest. (Not "vscode-…": release.yml takes v*.)
+# Pushing a tag extension-1.2.3 tests, packages the VS Code extension from that tag, and publishes it on the VS Code
+# Marketplace. The version must be the one in vscode/package.json, with a section in vscode/CHANGELOG.md. No secret: the
+# Marketplace trusts this repository and workflow file (marketplace.visualstudio.com/manage > Trusted Publishing).
+# (The tag is not "vscode-…": release.yml takes v*.)
 name: Release extension
 
 on:
@@ -8,23 +9,21 @@ on:
     tags: ['extension-*']
 
 permissions:
-  contents: write
+  contents: read
+  id-token: write
 
 jobs:
-  release:
+  marketplace:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
 
-      - name: Version and notes
+      - name: Check the version
         working-directory: vscode
         run: |
           v=$(node -p "require('./package.json').version")
           [ "$GITHUB_REF_NAME" = "extension-$v" ] || { echo "::error::Tag $GITHUB_REF_NAME, but vscode/package.json says $v"; exit 1; }
-          awk -v h="## $v " 'index($0, h) == 1 { on = 1; next } /^## / { on = 0 } on' CHANGELOG.md > "$RUNNER_TEMP/notes.md"
-          grep -q '[^[:space:]]' "$RUNNER_TEMP/notes.md" || { echo "::error::No section for $v in vscode/CHANGELOG.md"; exit 1; }
-          printf '\n**Install:** download the `.vsix` below, then run **Extensions: Install from VSIX…** in VS Code. [Guide](https://github.com/WWW5911/SuzuriMD/blob/main/vscode/README.md) · [繁體中文](https://github.com/WWW5911/SuzuriMD/blob/main/vscode/README.zh-TW.md) · [简体中文](https://github.com/WWW5911/SuzuriMD/blob/main/vscode/README.zh-CN.md)\n' >> "$RUNNER_TEMP/notes.md"
-          echo "V=$v" >> "$GITHUB_ENV"
+          grep -qF "## $v " CHANGELOG.md || { echo "::error::No section for $v in vscode/CHANGELOG.md"; exit 1; }
 
       - uses: actions/setup-node@v4
         with:
@@ -37,31 +36,5 @@ jobs:
         working-directory: engine
       - run: npm ci && npm run package
         working-directory: vscode
-
-      - name: Publish the release
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: gh release create "$GITHUB_REF_NAME" "vscode/suzurimd-$V.vsix" --verify-tag --title "SuzuriMD for VS Code $V" --notes-file "$RUNNER_TEMP/notes.md" --latest=false
-
-  # A job of its own, so it can be re-run alone. No secret: the Marketplace trusts this repository and workflow file
-  # (marketplace.visualstudio.com/manage > Trusted Publishing).
-  marketplace:
-    needs: release
-    runs-on: ubuntu-latest
-    permissions:
-      contents: read
-      id-token: write
-    steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
-        with:
-          node-version: 24
-      - run: npm ci
+      - run: npx --no-install vsce publish --oidc --skip-duplicate --packagePath *.vsix
         working-directory: vscode
-      - name: Publish the same .vsix
-        working-directory: vscode
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: |
-          gh release download "$GITHUB_REF_NAME" --pattern '*.vsix'
-          npx --no-install vsce publish --oidc --skip-duplicate --packagePath *.vsix

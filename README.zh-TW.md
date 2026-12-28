@@ -10,7 +10,7 @@ SuzuriMD 是 Windows 上的 Markdown 閱讀器。檔案在開啟期間或自你�
 <p align="center">
   <a href="https://apps.microsoft.com/detail/9NVDT7DMN3VJ"><b>Microsoft Store</b></a> ·
   <a href="https://github.com/WWW5911/SuzuriMD/releases/latest"><b>安裝程式／免安裝版 zip</b></a> ·
-  <a href="https://github.com/WWW5911/SuzuriMD/releases?q=extension"><b>VS Code 擴充功能</b></a> ·
+  <a href="https://marketplace.visualstudio.com/items?itemName=Astria1108.suzurimd"><b>VS Code 擴充功能</b></a> ·
   <a href="docs/features.md">功能列表（英文）</a> ·
   <a href="docs/PRIVACY.md">隱私權（英文）</a>
 </p>
@@ -93,8 +93,8 @@ SuzuriMD 是 Windows 上的 Markdown 閱讀器。檔案在開啟期間或自你�
 
 <p align="center"><img src="docs/media/vscode/claude.gif" alt="在閱讀器留言後，留言出現在終端機 Claude Code 的輸入框；Claude 修改檔案，變更被標出" width="100%"></p>
 
-在 VS Code 1.93 以上使用同一個閱讀器。從 [Releases](https://github.com/WWW5911/SuzuriMD/releases?q=extension) 下載 `.vsix`，
-執行「從 VSIX 安裝…」，再對 `.md` 檔按右鍵選「以 SuzuriMD 開啟」。
+在 VS Code 1.93 以上使用同一個閱讀器。從
+[VS Code Marketplace](https://marketplace.visualstudio.com/items?itemName=Astria1108.suzurimd) 安裝，再對 `.md` 檔按右鍵選「以 SuzuriMD 開啟」。
 
 - **留言直接交給 Claude Code：** 裝好它的擴充功能，並在 VS Code 終端機開著 `claude`，存下的留言就會附到 Claude 的輸入框。
   接著打「我註解了，改一下」送出即可。
