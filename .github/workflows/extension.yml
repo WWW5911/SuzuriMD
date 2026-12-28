@@ -1,5 +1,5 @@
 # Pushing a tag extension-1.2.3 tests, packages the VS Code extension from that tag, and publishes the .vsix as a GitHub
-# release. The version must be the one in vscode/package.json; notes: its section of vscode/CHANGELOG.md. Never marked
+# release and on the VS Code Marketplace. The version must be the one in vscode/package.json; notes: its section of vscode/CHANGELOG.md. Never marked
 # "latest": the desktop downloads in the READMEs point at releases/latest. (Not "vscode-…": release.yml takes v*.)
 name: Release extension
 
@@ -42,3 +42,26 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: gh release create "$GITHUB_REF_NAME" "vscode/suzurimd-$V.vsix" --verify-tag --title "SuzuriMD for VS Code $V" --notes-file "$RUNNER_TEMP/notes.md" --latest=false
+
+  # A job of its own, so it can be re-run alone. No secret: the Marketplace trusts this repository and workflow file
+  # (marketplace.visualstudio.com/manage > Trusted Publishing).
+  marketplace:
+    needs: release
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - run: npm ci
+        working-directory: vscode
+      - name: Publish the same .vsix
+        working-directory: vscode
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release download "$GITHUB_REF_NAME" --pattern '*.vsix'
+          npx --no-install vsce publish --oidc --skip-duplicate --packagePath *.vsix

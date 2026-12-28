@@ -7,6 +7,8 @@ The desktop app has its own [changelog](https://github.com/WWW5911/SuzuriMD/blob
 - Fixed: inline code, code in tables and links, and plain text in code blocks could not be read when the VS Code theme
   was light and the reader dark, or the reverse. The reader now uses only its own colours.
 - An illustrated guide in English, 繁體中文 and 简体中文.
+- The publisher is now `Astria1108`. VS Code treats this as a new extension: uninstall 0.2.0 first. Comments and reading
+  history from 0.2.0 are not carried over.
 
 ## 0.2.0 - 2026-12-28
 

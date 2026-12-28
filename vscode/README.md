@@ -94,4 +94,5 @@ Ctrl+W …). Tested on Windows only.
 `npm ci` then `npm run package` in this folder (Node 22 or later) tests, builds `../engine` and writes the `.vsix`.
 
 To release: set the version in `package.json` (`npm version <x.y.z> --no-git-tag-version`), add its section to
-`CHANGELOG.md`, commit, and push the tag `extension-<x.y.z>`. GitHub Actions tests, packages and publishes it.
+`CHANGELOG.md`, commit, and push the tag `extension-<x.y.z>`. GitHub Actions tests, packages and publishes it, here and
+on the VS Code Marketplace.
