@@ -4,3 +4,4 @@ test.js
 .vscodeignore
 package-lock.json
 node_modules/**
+README.zh-*.md

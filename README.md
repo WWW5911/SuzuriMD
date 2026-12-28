@@ -11,7 +11,7 @@ diagrams and Chinese / Japanese text, and it makes no network connections.
 <p align="center">
   <a href="https://apps.microsoft.com/detail/9NVDT7DMN3VJ"><b>Microsoft Store</b></a> ·
   <a href="https://github.com/WWW5911/SuzuriMD/releases/latest"><b>Installer / portable zip</b></a> ·
-  <a href="https://github.com/WWW5911/SuzuriMD/releases/tag/extension-0.2.0"><b>VS Code extension</b></a> ·
+  <a href="https://github.com/WWW5911/SuzuriMD/releases?q=extension"><b>VS Code extension</b></a> ·
   <a href="docs/features.md">Feature list</a> ·
   <a href="docs/PRIVACY.md">Privacy</a>
 </p>
@@ -97,7 +97,9 @@ keeps formulas, code colors and tables. **Open in VS Code** (Ctrl+E) opens the f
 
 ## VS Code extension
 
-The same reader inside VS Code 1.93 or later. Download the `.vsix` from [Releases](https://github.com/WWW5911/SuzuriMD/releases/tag/extension-0.2.0),
+<p align="center"><img src="docs/media/vscode/claude.gif" alt="Comments left in the reader appear in the prompt of Claude Code in the terminal; Claude edits the file and the changes are marked" width="100%"></p>
+
+The same reader inside VS Code 1.93 or later. Download the `.vsix` from [Releases](https://github.com/WWW5911/SuzuriMD/releases?q=extension),
 run **Extensions: Install from VSIX…**, then right-click a `.md` file and choose **Open with SuzuriMD**.
 
 - **Comments reach Claude Code:** with its extension installed and `claude` running in the VS Code terminal, a comment you
@@ -105,7 +107,7 @@ run **Extensions: Install from VSIX…**, then right-click a `.md` file and choo
 - The extension is read-only: revert, export and the list of other changed files are in the desktop app. Comments and
   reading history are not shared between the two. Tested on Windows only.
 
-Details: [vscode/README.md](vscode/README.md).
+All features, with pictures: [vscode/README.md](vscode/README.md).
 
 ## Privacy and security
 
