@@ -3,6 +3,18 @@
 Every release of SuzuriMD, newest first. Versions follow [Semantic Versioning](https://semver.org); a `-beta.N` version
 is a preview for testing and may change before the release it leads to.
 
+## [Unreleased]
+
+### Added
+- Comments can be edited: click the comment in the margin or in its card, or the pencil in the panel.
+
+### Changed
+- A comment is on the lines you selected, not on the whole list, table or code block around them, and stays when another
+  item of the same list changes. Those lines are tinted, with a bar beside exactly them. Comments made before this
+  version keep the range they were made with.
+- When the margin has no room for a comment, pointing at the text shows it in a card with edit and delete, instead of
+  the browser's tooltip.
+
 ## [1.1.0] - 2026-12-11
 
 ### Added

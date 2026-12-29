@@ -25,12 +25,13 @@ To make it the default for Markdown, add this to your settings:
 
 You need the Claude Code extension, and `claude` running in the VS Code terminal.
 
-1. Select some text and press **Comment** (or Ctrl+Shift+A). Leave as many comments as you like.
+1. Select some text and press **Comment** (or Ctrl+Shift+A). Leave as many comments as you like. Each is on the
+   lines you selected; click it to edit it.
 2. They are attached to Claude's prompt as `@…`, once for all of them.
 3. Type "I left comments, fix them" and send.
 
-A comment is done when the passage it is on changes: it is then shown as *(changed)* and not sent again. If Claude adds
-text next to the passage and leaves the passage as it was, the comment stays open; delete it with ×.
+A comment is done when the lines it is on change: it is then shown as *(changed)* and not sent again. If Claude adds
+text next to them and leaves them as they were, the comment stays open; delete it with ×.
 
 | If | Then |
 |---|---|

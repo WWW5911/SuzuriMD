@@ -34,7 +34,10 @@ const numbered = (root: Element, markdown: string, path = '') => {
   if (XREF_HINT.test(markdown)) numberXrefs(root);
   if (path && markdown.includes('![[')) requestEmbeds(root, path);
 };
-import { askComment, decorate, newNote, parseNotes, place, promptText, saveNotes, sourceOf, type Note } from './annotations';
+import { askComment, decorate, editNote, lineLabel, newNote, parseNotes, place, promptText, saveNotes, type Note, type NoteActions } from './annotations';
+import { PENCIL } from './brand';
+import { lineAt } from './editor';
+import { linesOf } from './lines';
 import { blockSpan } from './copy';
 import { goTo } from './changes';
 import { bindShortcuts } from './shortcuts';
@@ -200,7 +203,7 @@ const changes = bindChanges(() => active()?.root, document, {
     if (!tab?.path) return;
     const since = tab.root.querySelector('.review-bar span')?.textContent?.split(' \u00B7 ')[0] ?? 'Since you last read';
     const list = notes.get(tab.path);
-    const comments = list?.length ? promptText(tab.path, tab.markdown, tab.blocks, place(list, tab.blocks)) : undefined;
+    const comments = list?.length ? promptText(tab.path, place(list, tab.blocks, tab.markdown)) : undefined;
     postEvent('copy-text', changeReport({ path: tab.path, markdown: tab.markdown, blocks: tab.blocks, root: tab.root }, since, comments));
   },
   isSeen: (k) => !!active() && (seen.get(active()!.path)?.has(k) ?? false),
@@ -300,9 +303,10 @@ function showChanges(): void {
 function commentsSection(): HTMLElement | null {
   const tab = active();
   const list = tab && notes.get(tab.path);
+  const placed = tab && list ? place(list, tab.blocks, tab.markdown) : [];
+  const act = noteActions(tab?.path ?? '');
+  decorate(tab?.root ?? null, placed, tab?.markdown ?? '', tab?.blocks ?? [], act);
   if (!tab || !list?.length) return null;
-  const placed = place(list, tab.blocks);
-  decorate(tab.root, placed);
   const box = document.createElement('section');
   box.className = 'rel-notes';
   const head = document.createElement('div');
@@ -311,52 +315,79 @@ function commentsSection(): HTMLElement | null {
   h.textContent = t('Comments · {n}', { n: list.length });
   const copy = Object.assign(document.createElement('button'), { type: 'button', className: 'follow-toggle', textContent: t('Copy as prompt') });
   copy.title = t('Every comment with its lines and quoted source, for an agent');
-  copy.addEventListener('click', () => postEvent('copy-text', promptText(tab.path, tab.markdown, tab.blocks, placed)));
+  copy.addEventListener('click', () => postEvent('copy-text', promptText(tab.path, placed)));
   head.append(h, copy);
   const ul = document.createElement('ul');
-  placed.sort((a, b) => (a.outdated === b.outdated ? a.first - b.first : a.outdated ? 1 : -1)).forEach((p) => {
+  placed.sort((a, b) => (a.outdated === b.outdated ? a.lines[0] - b.lines[0] : a.outdated ? 1 : -1)).forEach((p) => {
     const li = document.createElement('li');
     li.className = 'note-entry';
     const go = Object.assign(document.createElement('button'), { type: 'button', className: `rel note${p.outdated ? ' note-outdated' : ''}` });
-    const [a, b] = p.outdated ? p.note.lines : sourceOf(tab.markdown, tab.blocks, p.first, p.last).lines;
-    const at = a === b ? `L${a}` : `L${a}–${b}`;
+    const at = lineLabel(p.lines);
     go.textContent = p.outdated ? t('{lines} (changed) · {comment}', { lines: at, comment: p.note.comment }) : `${at} · ${p.note.comment}`;
     if (!p.outdated) {
       const blocks = [...tab.root.children].filter((c) => c.classList.contains('md-block'));
       go.addEventListener('click', () => blocks[p.first] && goTo(blocks[p.first]));
     }
-    go.title = p.note.comment;
     const del = Object.assign(document.createElement('button'), { type: 'button', className: 'note-delete', textContent: '×' });
     del.setAttribute('aria-label', t('Delete comment: {comment}', { comment: p.note.comment }));
     del.title = t('Delete this comment'); // Task 61
-    del.addEventListener('click', () => {
-      const next = list.filter((n) => n !== p.note);
-      notes.set(tab.path, next);
-      saveNotes(tab.path, next);
-      if (!next.length) decorate(tab.root, []);
-      showChanges();
-    });
-    li.append(go, del);
+    del.addEventListener('click', () => act.remove(p.note));
+    const edit = editNote(p.note, act);
+    li.append(go, edit, del);
     ul.append(li);
   });
   box.append(head, ul);
   return box;
 }
 
-/** Ctrl+Shift+A: comment on the selected blocks (or the block at the reading line). */
+/** Edit and delete, from the margin, the hover card or the panel. */
+function noteActions(path: string): NoteActions {
+  const save = (change: (list: Note[]) => Note[]) => { // on the list as it is by then: the file may have reloaded meanwhile
+    const next = change(notes.get(path) ?? []);
+    notes.set(path, next);
+    saveNotes(path, next);
+    showChanges();
+  };
+  return {
+    remove: (note) => save((list) => list.filter((n) => n !== note)),
+    edit: async (note) => {
+      const tab = tabs.get(path);
+      const comment = await askComment(note.quote, tab ? place([note], tab.blocks, tab.markdown)[0].lines : note.lines, note.comment);
+      if (comment && comment !== note.comment) save((list) => list.map((n) => (n === note ? { ...n, comment } : n)));
+    },
+  };
+}
+
+/** The blocks and source lines whose text the selection covers; null if there is none. */
+function selected(): { first: number; last: number; lines?: [number, number] } | null {
+  const tab = active();
+  const sel = getSelection();
+  const range = sel && sel.rangeCount && !sel.isCollapsed ? sel.getRangeAt(0) : null;
+  const span = tab && range && blockSpan(range, tab);
+  if (!span) return null;
+  const els = [...tab.root.children].filter((c) => c.classList.contains('md-block'));
+  const at = (i: number) => linesOf(range, els[i], tab.blocks[i], lineAt(tab.markdown, tab.blocks[i].sourceStart));
+  let [first, last] = span;
+  let a = at(first);
+  let b = first === last ? a : at(last);
+  while (!a && first < last) a = at(++first); // an end that only touches a block: a triple click reaches the next one
+  while (!b && last > first) b = at(--last);
+  return a && b ? { first, last, lines: [a[0], b[1]] } : { first: span[0], last: span[1] }; // no text: a picture
+}
+
+/** Ctrl+Shift+A: comment on the selected lines (or the block at the reading line). */
 async function annotate(): Promise<void> {
   const tab = active();
   if (!tab || !tab.path) return;
-  const sel = getSelection();
-  let span = sel && sel.rangeCount && !sel.isCollapsed ? blockSpan(sel.getRangeAt(0), tab) : null;
-  if (!span) {
+  let on = selected();
+  if (!on) {
     const blocks = [...tab.root.children].filter((c) => c.classList.contains('md-block'));
     const i = blocks.findIndex((b) => b.getBoundingClientRect().bottom > innerHeight * 0.25);
     if (i < 0 || tab.blocks[i]?.derived) return;
-    span = [i, i];
+    on = { first: i, last: i };
   }
-  const draft = newNote(tab.markdown, tab.blocks, span[0], span[1], '');
-  const text = await askComment(draft.quote);
+  const draft = newNote(tab.markdown, tab.blocks, on.first, on.last, '', on.lines);
+  const text = await askComment(draft.quote, draft.lines);
   if (!text) return;
   const list = [...(notes.get(tab.path) ?? []), { ...draft, comment: text }];
   notes.set(tab.path, list);
@@ -612,7 +643,7 @@ saveButton.className = 'edit-save';
 saveButton.addEventListener('click', () => { const p = active()?.path; if (p) edit.save(p); });
 const editButton = document.createElement('button');
 editButton.className = 'toggle-edit';
-editButton.innerHTML = '<svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M3 13l.8-3.2 7-7a1.4 1.4 0 012 2l-7 7L3 13zM9.6 4l2.4 2.4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg><span></span>'; // static, ours
+editButton.innerHTML = PENCIL + '<span></span>'; // static, ours
 editBar.append(saveButton, editButton);
 document.body.append(editBar);
 function syncEditButton(): void {

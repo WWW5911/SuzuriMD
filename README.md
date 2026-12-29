@@ -37,7 +37,7 @@ diagrams and Chinese / Japanese text, and it makes no network connections.
 
 ## Comments
 
-Add a comment to a block with Ctrl+Shift+A. **Copy as prompt** copies the file name, line ranges, quoted source and
+Select lines and comment on them with Ctrl+Shift+A; click a comment to edit it. **Copy as prompt** copies the file name, line ranges, quoted source and
 your comments as text you can paste to an agent. **Copy changes** copies the whole review as text. Comments are stored
 in SuzuriMD's data folder, not in the Markdown file.
 

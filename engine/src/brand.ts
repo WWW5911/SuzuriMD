@@ -12,3 +12,6 @@ export const MARK_SVG =
   '<path d="M156 44 V158" stroke-width="3"/></g>' +
   '<path class="brand-note" d="M114 116 H160" fill="none" stroke-width="4" stroke-linecap="round"/>' +
   '<path class="brand-note-dot" d="M166.0 124.0C165.5 117.4 169.6 109.2 176.3 103.7C181.1 99.8 186.4 99.0 188.5 101.2L187.7 104.5L191.0 104.0C193.0 106.4 191.6 111.5 187.2 115.9C181.1 122.0 172.5 125.2 166.0 124.0Z"/></svg>';
+
+/** Edit: the document (main.ts) and a comment (annotations.ts). */
+export const PENCIL = '<svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M3 13l.8-3.2 7-7a1.4 1.4 0 012 2l-7 7L3 13zM9.6 4l2.4 2.4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>';

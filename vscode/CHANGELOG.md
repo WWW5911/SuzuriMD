@@ -2,6 +2,15 @@
 
 The desktop app has its own [changelog](https://github.com/WWW5911/SuzuriMD/blob/main/CHANGELOG.md).
 
+## 0.3.0 - 2026-12-29
+
+- A comment is on the lines you selected, not on the whole list, table or code block around them: select line 24 and it
+  says L24. Those lines are tinted, with a bar beside exactly them. Another item of the same list can change without
+  touching the comment. Comments made before this version keep the range they were made with.
+- Comments can be edited: click the comment in the margin or in its card, or the pencil in the panel.
+- When the margin has no room for a comment, pointing at the text shows it in a card with edit and delete, instead of
+  the browser's tooltip.
+
 ## 0.2.2 - 2026-12-28
 
 - The guide now says how to install from the Marketplace. No other changes.

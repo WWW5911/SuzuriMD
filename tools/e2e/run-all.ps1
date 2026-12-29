@@ -603,7 +603,7 @@ Check 'annotate-44' {
     Assert (Wait-Until { Js $app '!!document.querySelector("dialog.note-dialog[open]")' } 3000) "Ctrl+Shift+A did not open the comment box"
     $null = Js $app '(() => { const t = document.querySelector("dialog.note-dialog textarea"); t.value = "Say which status codes."; t.dispatchEvent(new KeyboardEvent("keydown", { key: "Enter", ctrlKey: true, bubbles: true })); return true; })()'
     Assert (Wait-Until { Js $app '!!document.querySelector("#doc .md-block.annotated")' } 3000) "commented block not marked"
-    Assert (Js $app '(() => { const b = document.querySelector("#doc .md-block.annotated"); return !!b && (b.getAttribute("title") || "").includes("Say which status codes."); })()') "hover tooltip (title) not set on the annotated block"
+    Assert (Js $app '(() => { const n = document.querySelector(".note-layer .margin-note"); return !!n && n.textContent.includes("Say which status codes.") && n.textContent.includes("L5"); })()') "the comment is not beside its lines"
     Assert (Wait-Until { @(Get-ChildItem "$Run\data\review" -Filter *.notes.json -ErrorAction SilentlyContinue).Count -eq 1 } 3000) "comment not stored (in the test's data folder)"
     Assert ((& $hash) -eq $before) "the .md file was modified"
     # Copy as prompt: path, lines 5-6 (CRLF counted once), quote, comment.

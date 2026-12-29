@@ -110,6 +110,7 @@ function cjkBreaks(md: Parser): void {
         if (c[i].type === 'softbreak' && CJK.test(edge(i - 1, -1)) && CJK.test(edge(i + 1, 1))) {
           c[i].type = 'text';
           c[i].content = '';
+          c[i].meta = { softbreak: true }; // still a line of the source (lines.ts)
         }
       }
     }
